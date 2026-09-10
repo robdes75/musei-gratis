@@ -164,6 +164,34 @@
   }
   @media (max-width: 640px){ .stamp-badge{ display:none; } }
 
+  .share-qr{
+    position: absolute;
+    top: 150px;
+    right: 0;
+    width: 92px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+    text-align: center;
+  }
+  .share-qr img{
+    width: 100%;
+    height: auto;
+    display: block;
+    background: #fff;
+    border: 1px solid var(--line-strong);
+    border-radius: 10px;
+    padding: 6px;
+  }
+  .share-qr span{
+    font-family: "IBM Plex Mono", monospace;
+    font-size: 10px;
+    line-height: 1.35;
+    color: var(--ink-muted);
+  }
+  @media (max-width: 640px){ .share-qr{ display:none; } }
+
   /* ---------- Install tip ---------- */
   .install-tip{
     display: flex;
@@ -209,6 +237,7 @@
   }
   .search{
     flex: 1 1 220px;
+    max-width: 440px;
     min-width: 180px;
     position: relative;
   }
@@ -229,30 +258,6 @@
     transform: translateY(-50%);
     width: 15px; height: 15px;
     color: var(--ink-muted);
-  }
-  .chips{
-    display: flex;
-    flex-wrap: wrap;
-    gap: 6px;
-    flex: 2 1 420px;
-  }
-  .chip{
-    font-family: "IBM Plex Mono", monospace;
-    font-size: 12px;
-    letter-spacing: 0.02em;
-    border: 1px solid var(--line-strong);
-    background: var(--paper-raised);
-    color: var(--ink-2);
-    padding: 6px 11px;
-    border-radius: 999px;
-    cursor: pointer;
-    white-space: nowrap;
-  }
-  .chip:hover{ border-color: var(--accent); color: var(--accent); }
-  .chip[aria-pressed="true"]{
-    background: var(--accent);
-    border-color: var(--accent);
-    color: var(--paper-raised);
   }
   .reset-link{
     font-family: "IBM Plex Mono", monospace;
@@ -465,6 +470,10 @@
     </p>
     <div class="stats-row" id="statsRow"></div>
     <div class="stamp-badge">Ingresso<br>incluso<br>nella tessera</div>
+    <div class="share-qr">
+      <img src="data:image/png;base64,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" width="200" height="200" alt="Codice QR che apre questa pagina">
+      <span>Condividi&nbsp;con<br>un amico</span>
+    </div>
   </header>
 
   <div class="install-tip" id="installTip">
@@ -483,7 +492,6 @@
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
       <input id="searchInput" type="text" placeholder="Cerca un museo, un castello, una citt&agrave;&hellip;" autocomplete="off">
     </label>
-    <div class="chips" id="chipRow" role="group" aria-label="Filtra per provincia"></div>
     <button class="reset-link" id="resetBtn" type="button">azzera filtri</button>
     <div class="result-line" id="resultLine" style="flex-basis: 100%;"></div>
   </div>
@@ -573,28 +581,8 @@
   // ---------- state ----------
   var state = { province: null, query: "" };
 
-  // ---------- chips ----------
-  var chipRow = document.getElementById("chipRow");
-  var allChip = makeChip("Tutte", null, totalVenues);
-  chipRow.appendChild(allChip);
-  DATA.forEach(function(p){
-    var count = venues.filter(function(v){ return v.provCode === p.code; }).length;
-    chipRow.appendChild(makeChip(p.name, p.code, count));
-  });
-
-  function makeChip(label, code, count){
-    var b = document.createElement("button");
-    b.className = "chip";
-    b.type = "button";
-    b.setAttribute("aria-pressed", "false");
-    b.dataset.code = code || "";
-    b.textContent = label + " · " + count;
-    b.addEventListener("click", function(){
-      state.province = (state.province === code) ? null : code;
-      render();
-    });
-    return b;
-  }
+  // Province filtering is driven entirely by the map (click a city dot's
+  // province label) — there is no separate chip row in the UI.
 
   document.getElementById("resetBtn").addEventListener("click", function(){
     state.province = null;
@@ -746,11 +734,6 @@
   }
 
   function render(){
-    // chips
-    Array.prototype.forEach.call(chipRow.children, function(chip){
-      var code = chip.dataset.code || null;
-      chip.setAttribute("aria-pressed", state.province === code ? "true" : "false");
-    });
     updateMapHighlight();
 
     var filtered = venues.filter(matches);
